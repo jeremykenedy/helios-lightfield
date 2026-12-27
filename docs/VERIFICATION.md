@@ -6,7 +6,7 @@ The signed ribbon renderer opened on Google TV API 34 at 1920 by 1080. Native pr
 
 [Preview](../art/screenshots/preview-1.1.0-api34.png), [later frame](../art/screenshots/motion-1.1.0-api34.png) and [settings](../art/screenshots/settings-1.1.0-api34.png) document this build. The native preview thumbnail is derived from the preview capture.
 
-The complete host suite passed Java line and branch coverage, installer coverage and formatting. The native shader and preview are separate from host coverage. Physical Fire TV frame timing, sustained thermal behavior and the complete shape matrix remain separate checks. The older 55 fps measurement below belongs to 1.0.1.
+The complete host suite passed Java line and branch coverage, installer coverage and formatting. The native shader and preview are separate from host coverage. The Helix and Flower paths were also exercised and visually reviewed. Physical Fire TV frame timing and sustained thermal behavior remain unmeasured. The older 55 fps measurement below belongs to 1.0.1.
 
 ## Historical 1.0 emulator checks
 

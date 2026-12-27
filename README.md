@@ -118,7 +118,7 @@ These native captures show Helios Lightfield 1.1.0 on Google TV API 34. The scen
 
 | Platform | Result |
 |---|---|
-| Google TV API 34 emulator | Signed 1.1.0 preview, settings and visible movement checked. Shader precision was corrected after an initial launch failure. Physical frame timing and the full settings matrix are separate checks. |
+| Google TV API 34 emulator | Signed 1.1.0 preview, settings and visible movement checked. Shader precision was corrected after an initial launch failure. Helix and Flower were also exercised. Physical frame timing remains unmeasured. |
 | Android TV API 31 emulator | Historical 1.0 evidence. Preview animation, settings screen, and settings provider verified on Android 12/API 31 at 1920x1080. DreamService idle activation was not available in the emulator image. Details are in [verification](docs/VERIFICATION.md). |
 | Physical Fire TV | Historical 1.0.1 evidence. Installation, update, selection and rendering checked on an Insignia Fire TV Edition (Fire OS 8.1.8.5, API 30) at about 55 frames per second. Idle activation by the TV's timer and sleep/wake were not checked; reports from other models are welcome in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). Details are in [verification](docs/VERIFICATION.md). |
 | Physical Android TV | Not tested. We are looking for an Android TV owner to test installation, selection, idle activation, and remote settings. Please report model, Android version/API, resolution, and results in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). |
