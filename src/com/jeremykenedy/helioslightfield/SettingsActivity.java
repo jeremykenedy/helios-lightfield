@@ -67,9 +67,16 @@ public final class SettingsActivity extends Activity {
         content,
         "Color palette",
         "palette",
-        new String[] {"solar", "polar", "random"},
-        new String[] {"Solar amber", "Polar blue", "Random"},
+        new String[] {"solar", "polar", "emerald", "rose", "prism", "random"},
+        new String[] {"Solar amber", "Polar blue", "Emerald", "Rose gold", "Spectrum", "Random"},
         "solar");
+    for (String[] spec : LightControls.SCHEMA) {
+      String[] values = java.util.Arrays.copyOfRange(spec, 3, spec.length + 1);
+      values[values.length - 1] = "random";
+      String[] labels = new String[values.length];
+      for (int i = 0; i < values.length; i++) labels[i] = values[i];
+      addChoice(content, spec[1], spec[0], values, labels, spec[2]);
+    }
     CheckBox randomize = new CheckBox(this);
     randomize.setText("Randomize all settings each time the screensaver starts");
     randomize.setTextSize(18);

@@ -47,11 +47,13 @@ The screensaver has no `INTERNET` permission and makes no network requests. It c
 
 ## Features
 
-- Thin luminous filaments loop and drift around an abstract central field.
-- Choose solar amber or polar blue light, strand density, motion speed, and glow intensity.
-- Randomize each control independently or choose a new combination on every start.
-- Open a remote-friendly settings page and full-screen preview from the TV launcher.
-- The renderer uses an OpenGL ES 2.0 fragment shader with no bundled media, video decoder, or runtime dependency.
+| Feature | What you can do | Guide |
+| --- | --- | --- |
+| Light sculpture | Choose orbiting ribbons, flowing ribbons, a helix or a flower. | [Scene controls](docs/CONFIGURATION.md) |
+| Appearance | Adjust thickness, twist, scale, glow and five palettes. | [Appearance](docs/CONFIGURATION.md) |
+| Motion | Change pace, direction and camera movement. | [Motion](docs/CONFIGURATION.md) |
+| Performance | Choose HD rendering and a frame rate target. | [Quality](docs/CONFIGURATION.md) |
+| Saved settings | Keep personal choices or randomize a session. | [Local settings](docs/CONFIGURATION.md) |
 
 ## Requirements
 
@@ -104,19 +106,21 @@ Helios Lightfield stores its settings locally. Each choice supports Random, and 
 
 ## Screenshots
 
-These are direct captures from a running Android TV emulator after the scene settled. The scene capture is also used for the DreamService preview image. Capture device and checksums are listed in [verification](docs/VERIFICATION.md).
+These native captures show Helios Lightfield 1.1.0 on Google TV API 34. The scene advances between the first two images. [Verification](docs/VERIFICATION.md) records the checks and their limits.
 
-<p align="center">
-    <img src="docs/screenshots/helios-lightfield-preview.png" alt="Animated amber filaments looping around a dark field" width="49%">
-    <img src="docs/screenshots/settings-android-tv.png" alt="Helios Lightfield settings on an Android TV emulator" width="49%">
-</p>
+<table><tr>
+<td><img src="art/screenshots/preview-1.1.0-api34.png" alt="Helios Lightfield 1.1.0 amber ribbons on Google TV API 34"></td>
+<td><img src="art/screenshots/motion-1.1.0-api34.png" alt="A later frame shows the ribbons rotating and twisting"></td>
+<td><img src="art/screenshots/settings-1.1.0-api34.png" alt="Helios Lightfield 1.1.0 sculpture and appearance settings"></td>
+</tr></table>
 
 ## Device verification
 
 | Platform | Result |
 |---|---|
-| Android TV emulator | Preview animation, settings screen, and settings provider verified on Android 12/API 31 at 1920x1080. DreamService idle activation was not available in the emulator image. Details are in [verification](docs/VERIFICATION.md). |
-| Physical Fire TV | Installation, update, selection and rendering checked on an Insignia Fire TV Edition (Fire OS 8.1.8.5, API 30) at about 55 frames per second. Idle activation by the TV's timer and sleep/wake were not checked; reports from other models are welcome in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). Details are in [verification](docs/VERIFICATION.md). |
+| Google TV API 34 emulator | Signed 1.1.0 preview, settings and visible movement checked. Shader precision was corrected after an initial launch failure. Physical frame timing and the full settings matrix are separate checks. |
+| Android TV API 31 emulator | Historical 1.0 evidence. Preview animation, settings screen, and settings provider verified on Android 12/API 31 at 1920x1080. DreamService idle activation was not available in the emulator image. Details are in [verification](docs/VERIFICATION.md). |
+| Physical Fire TV | Historical 1.0.1 evidence. Installation, update, selection and rendering checked on an Insignia Fire TV Edition (Fire OS 8.1.8.5, API 30) at about 55 frames per second. Idle activation by the TV's timer and sleep/wake were not checked; reports from other models are welcome in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). Details are in [verification](docs/VERIFICATION.md). |
 | Physical Android TV | Not tested. We are looking for an Android TV owner to test installation, selection, idle activation, and remote settings. Please report model, Android version/API, resolution, and results in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). |
 | Physical Google TV | Not tested. We are looking for a Google TV owner to test installation, selection, idle activation, and remote settings. Please report model, Android version/API, resolution, and results in the [issue tracker](https://github.com/jeremykenedy/helios-lightfield/issues). |
 
@@ -142,11 +146,12 @@ Host tests verify setting resolution, provider validation, and geometry bounds w
 - [CI](docs/CI.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Release process](docs/RELEASING.md)
-- [Release notes](docs/releases/v1.0.1.md)
+- [Current release notes](docs/releases/v1.1.0.md)
+- [Previous release notes](docs/releases/v1.0.1.md)
 
 ## Release notes
 
-See [Helios Lightfield 1.0.1](docs/releases/v1.0.1.md) for the latest release and [Helios Lightfield 1.0.0](docs/releases/v1.0.0.md) for the initial stable release.
+See [Helios Lightfield 1.1.0](docs/releases/v1.1.0.md) for the current renderer, [1.0.1](docs/releases/v1.0.1.md) for the earlier renderer and [Helios Lightfield 1.0.0](docs/releases/v1.0.0.md) for the initial stable release.
 
 ## License
 

@@ -1,6 +1,14 @@
 # Device verification
 
-## Emulator checks
+## Version 1.1.0
+
+The signed ribbon renderer opened on Google TV API 34 at 1920 by 1080. Native preview frames captured several seconds apart show rotating and twisting light strands. The settings activity opened and displayed the added controls. An initial precision mismatch in a shared shader uniform was corrected before these captures.
+
+[Preview](../art/screenshots/preview-1.1.0-api34.png), [later frame](../art/screenshots/motion-1.1.0-api34.png) and [settings](../art/screenshots/settings-1.1.0-api34.png) document this build. The native preview thumbnail is derived from the preview capture.
+
+The complete host suite passed Java line and branch coverage, installer coverage and formatting. The native shader and preview are separate from host coverage. Physical Fire TV frame timing, sustained thermal behavior and the complete shape matrix remain separate checks. The older 55 fps measurement below belongs to 1.0.1.
+
+## Historical 1.0 emulator checks
 
 | Device | OS/API | Resolution | Verified |
 |---|---|---:|---|
@@ -15,7 +23,7 @@ The emulator was not changed from its original system state: screensaver compone
 
 The DreamService service metadata and app-owned settings provider are verified in the built APK. Automatic DreamService activation remains unverified because this emulator image does not expose the screensaver settings route. The emulator does not establish physical-device behavior, native 4K composition, thermal behavior, or Fire OS idle startup.
 
-## Fire TV check
+## Historical 1.0.1 Fire TV check
 
 | Device | OS/API | Resolution | Verified |
 |---|---|---:|---|

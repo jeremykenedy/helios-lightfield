@@ -25,7 +25,8 @@ public final class LightOptions {
     String selectedSpeed = choose(speed, randomizeAll, random, "slow", "medium", "fast");
     String selectedDensity = choose(density, randomizeAll, random, "balanced", "few", "many");
     String selectedGlow = choose(glow, randomizeAll, random, "luminous", "soft", "intense");
-    String selectedPalette = choose(palette, randomizeAll, random, "solar", "polar");
+    String selectedPalette =
+        choose(palette, randomizeAll, random, "solar", "polar", "emerald", "rose", "prism");
     return new LightOptions(
         speedFor(selectedSpeed),
         densityFor(selectedDensity),
@@ -58,6 +59,10 @@ public final class LightOptions {
   }
 
   static float paletteFor(String value) {
-    return "polar".equals(value) ? 1f : 0f;
+    if ("polar".equals(value)) return 1f;
+    if ("emerald".equals(value)) return 2f;
+    if ("rose".equals(value)) return 3f;
+    if ("prism".equals(value)) return 4f;
+    return 0f;
   }
 }

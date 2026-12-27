@@ -67,11 +67,23 @@ public final class SettingsProvider extends ContentProvider {
           "glow", "Glow intensity", "choice", "luminous", "soft|luminous|intense|random", true
         });
     cursor.addRow(
-        new Object[] {"palette", "Color palette", "choice", "solar", "solar|polar|random", true});
+        new Object[] {
+          "palette",
+          "Color palette",
+          "choice",
+          "solar",
+          "solar|polar|emerald|rose|prism|random",
+          true
+        });
     cursor.addRow(
         new Object[] {
           "randomize_all", "Randomize settings each start", "boolean", "false", "true|false", false
         });
+    for (String[] spec : LightControls.SCHEMA) {
+      StringBuilder choices = new StringBuilder();
+      for (int i = 3; i < spec.length; i++) choices.append(spec[i]).append('|');
+      cursor.addRow(new Object[] {spec[0], spec[1], "choice", spec[2], choices + "random", true});
+    }
     return cursor;
   }
 
@@ -86,6 +98,9 @@ public final class SettingsProvider extends ContentProvider {
         new Object[] {
           "randomize_all", Boolean.toString(preferences.getBoolean("randomize_all", false))
         });
+    for (String[] spec : LightControls.SCHEMA) {
+      cursor.addRow(new Object[] {spec[0], preferences.getString(spec[0], spec[2])});
+    }
     return cursor;
   }
 

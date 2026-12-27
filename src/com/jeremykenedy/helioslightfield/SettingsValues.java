@@ -8,9 +8,10 @@ public final class SettingsValues {
     if ("speed".equals(key)) return oneOf(value, "slow", "medium", "fast", "random");
     if ("density".equals(key)) return oneOf(value, "few", "balanced", "many", "random");
     if ("glow".equals(key)) return oneOf(value, "soft", "luminous", "intense", "random");
-    if ("palette".equals(key)) return oneOf(value, "solar", "polar", "random");
+    if ("palette".equals(key))
+      return oneOf(value, "solar", "polar", "emerald", "rose", "prism", "random");
     if ("randomize_all".equals(key)) return oneOf(value, "true", "false");
-    return false;
+    return LightControls.supports(key, value);
   }
 
   private static boolean oneOf(String value, String... allowed) {

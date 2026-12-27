@@ -15,7 +15,7 @@ java { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = Java
 sourceSets {
     main.java {
         srcDirs = ['src/com/jeremykenedy/helioslightfield']
-        include 'LightOptions.java', 'SettingsValues.java', 'LightGeometry.java'
+        include 'LightOptions.java', 'SettingsValues.java', 'LightGeometry.java', 'LightControls.java'
     }
     test.java { srcDirs = ['coverage-tests', 'tests'] }
 }
